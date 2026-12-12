@@ -1,4 +1,4 @@
-# LEGO DRAGON ISLAND — PHASE 03: ASSET BREAKDOWN & PRODUCTION PIPELINE (v1.0.8 DRAFT)
+# LEGO DRAGON ISLAND — PHASE 03: ASSET BREAKDOWN & PRODUCTION PIPELINE (v1.0.9 DRAFT)
 
 ---
 
@@ -7,8 +7,8 @@
 - **Phase 01.2–01.6:** `APPROVED / LOCKED`
 - **Phase 01.7 (`v0.9.2`):** `DESIGN APPROVED`
 - **Phase 02 (`Asset Bible v1.1.1`):** `APPROVED / LOCKED`
-- **Phase 03 (`v1.0.2`–`v1.0.7`):** `DRAFT / NOT APPROVED` (Immutable historical documents)
-- **Phase 03 (`v1.0.8`):** **`DRAFT`**
+- **Phase 03 (`v1.0.2`–`v1.0.8`):** `DRAFT / NOT APPROVED` (Immutable historical documents)
+- **Phase 03 (`v1.0.9`):** **`DRAFT`**
 - **Design Approved:** **`NO`**
 - **Production Approved:** **`NO`**
 - **M0:** **`NOT AUTHORIZED`**
@@ -19,8 +19,8 @@
 ## 2. SOURCE OF TRUTH (`3` CẤP) & `3.` GLOBAL SYSTEM
 
 - **A. Approved Source:** `Phase 01.2–01.6`, `Phase 01.7 v0.9.2` (`DESIGN APPROVED`), `Phase 02 Asset Bible v1.1.1`.
-- **B. Unapproved Reference (`PROPOSED / INHERITED`):** `Phase 03 v1.0.2–v1.0.7` (Ocean `8×8`, Volcano `C0–C7`, Cliff Bridge `+28p` / `6.00s`, trần `3.500M` tris).
-- **C. Unknown / Unverified:** `Z1_Env_VolcanoNECliff_v01` (`SOURCE REFERENCE REQUIRES VERIFICATION`); Waterfall terrain (`[UNKNOWN / REQUIRES TD CONFIRMATION]`); Gorge Floor `Z=55%`, sườn Nam Núi Lửa (`[UNKNOWN]`), `Actual Plate Body Coverage` (`[NOT CALCULATED]`), `Actual Substrate Contact Area` (`UNVERIFIED`), `TUBE ENGAGEMENT DETAIL UNVERIFIED`, `LEGO VOUSSOIR COMPONENT LAYOUT — PROPOSED / NOT VALIDATED`, Shot 5A `FOV` & `Look-at Targets` (`[UNKNOWN]`), `Hydraulic Validation` (`UNVERIFIED`).
+- **B. Unapproved Reference (`PROPOSED / INHERITED`):** `Phase 03 v1.0.2–v1.0.8` (Ocean `8×8` chunks, Volcano `C0–C7`, Cliff Bridge `+28p` / `6.00s`, trần `3.500M` tris).
+- **C. Unknown / Unverified:** `Z1_Env_VolcanoNECliff_v01` (`SOURCE REFERENCE REQUIRES VERIFICATION`); Waterfall terrain support (`[UNKNOWN / REQUIRES TD CONFIRMATION]`); Gorge Floor cục bộ `Z=55%`, sườn Nam Núi Lửa (`[UNKNOWN]`), `Actual Plate Body Coverage` (`[NOT CALCULATED]`), `Actual Substrate Contact Area` (`UNVERIFIED`), `TUBE ENGAGEMENT DETAIL UNVERIFIED`, `LEGO VOUSSOIR COMPONENT LAYOUT — PROPOSED / NOT VALIDATED`, Shot 5A `FOV` & `Look-at Targets` (`[UNKNOWN]`), `Hydraulic Validation` (`UNVERIFIED`).
 - **Hệ quy chiếu:** `256 × 256` studs (`1% = 2.56s`), gốc `(0,0)` Tây-Bắc, `+X` Đông, `+Z` Nam, `Y-up`, `1s=1.0u`, `1p=0.4u`, `1b=1.2u`, biển `=0p`.
 
 ---
@@ -35,13 +35,13 @@
 
 ---
 
-## 5. COMPLETE INVENTORY (`50` IDs), `50`-ROW MATERIAL MAPPING (`MAJ-01`) & `173`-EDGE DAG (`BLK-01`)
+## 5. COMPLETE INVENTORY (`50` IDs), `50`-ROW MATERIAL MAPPING & `173`-EDGE LIST
 
-- **Kết quả tính toán lại từ danh sách `173` cạnh bên dưới:**
-  - `Required` = **`70`** | `Optional` = **`9`** | `Geometry` = **`50`** | `Material` = **`44`** | **Total Edges** = **`173`** (`Required ∪ Optional` = **`79`**).
-  - **Cycle Detection:** `Required` = **`0` chu trình**, `Optional` = **`0` chu trình**, `Combined (Required ∪ Optional)` = **`0` chu trình**, `Full Graph` = **`0` chu trình**.
-  - **Integrity:** `Missing nodes = 0`, `Duplicate edges = 0`, `Self references = 0`.
-  - **Closures:** `M0 Required Closure` = **`19`**, `M0 Optional-inclusive Closure` = **`20`**, `Five-Hero Required Closure` = **`19`** (`20` incl. Optional).
+### 5.0. Semantic Clarification: Material Registry vs Usage (`MAJ-01`)
+1. **Registry Declaration (`SHARED_Mat_CoreSet_v01`):** Khai báo tập `5` material hợp lệ của toàn dự án (`MAT_LEGO_ABS_Opaque`, `MAT_LEGO_ABS_PearlGold`, `MAT_LEGO_Metal_Gold`, `MAT_LEGO_Emissive_Lava`, `MAT_LEGO_Water_Ocean`). **Không** đồng nghĩa mọi asset phụ thuộc `SHARED_Mat_CoreSet_v01` đều sử dụng cả `5` material.
+2. **Actual Material Usage:** Chỉ các material thực sự gắn lên mesh của asset đó (xem Bảng `5.2`).
+3. **Instance Color:** Thuộc tính per-instance (ví dụ `#36AEBF`, `#EEECE4`, `#FFD269`) trên một material đã duyệt (`MAT_LEGO_Water_Ocean` hoặc `MAT_LEGO_ABS_Opaque`) — không tạo material mới.
+4. **Approved Material vs Proposed Material:** `5` material trên là `APPROVED` cho mục đích quy định trong `Phase 02 v1.1.1 §02.2`; việc dùng `MAT_LEGO_Emissive_Lava` cho `Z5_Prop_CaveCrystal_v01` chưa có trong `02 v1.1.1` nên là **`PROPOSED / NEEDS APPROVAL`**.
 
 ### 5.1. MASTER ASSET INVENTORY (50 ASSET IDs)
 
@@ -98,16 +98,16 @@
 | 49 | `Z6_Hero_Lighthouse_v01` | `Z6_` | `Hero` | Z6_Env_Headlands_v01 | None | SHARED_Geo_Brick_Variants_v01 | SHARED_Mat_CoreSet_v01 | 0,1 | `DRAFT` |
 | 50 | `Z6_Hero_SailingShip_v01` | `Z6_` | `Hero` | SHARED_Env_OceanGrid_v01, Z6_Struct_HarborDocks_v01 | None | SHARED_Geo_Brick_Variants_v01 | SHARED_Mat_CoreSet_v01 | 0,1 | `DRAFT` |
 
-### 5.2. COMPLETE 50-ROW PER-ASSET MATERIAL MAPPING (`MAJ-01`)
+### 5.2. 50-ROW MATERIAL MAPPING (`MAJ-01`: REGISTRY VS ACTUAL USAGE)
 
-| Row | Asset ID | Material ID(s) | Usage | Approval Status | Source Reference |
+| Row | Asset ID | Actual Material Assignment | Usage | Approval Status | Source Reference |
 |---:|---|---|---|---|---|
 | 1 | `SHARED_Geo_Brick_Variants_v01` | `MAT_LEGO_ABS_Opaque` | Base ABS Plastic (`instanceColor`) | `APPROVED` | Phase 02 v1.1.1 §02.2 |
 | 2 | `SHARED_Geo_Plate_Variants_v01` | `MAT_LEGO_ABS_Opaque` | Base ABS Plastic (`instanceColor`) | `APPROVED` | Phase 02 v1.1.1 §02.2 |
 | 3 | `SHARED_Geo_Tile_Variants_v01` | `MAT_LEGO_ABS_Opaque` | Base ABS Plastic (`instanceColor`) | `APPROVED` | Phase 02 v1.1.1 §02.2 |
 | 4 | `SHARED_Geo_Slope_Variants_v01` | `MAT_LEGO_ABS_Opaque` | Base ABS Plastic (`instanceColor`) | `APPROVED` | Phase 02 v1.1.1 §02.2 |
 | 5 | `SHARED_Geo_Stud_8Seg_v01` | `MAT_LEGO_ABS_Opaque` | Independent 8-Seg Stud Plastic | `APPROVED` | Phase 02 v1.1.1 §02.2 |
-| 6 | `SHARED_Mat_CoreSet_v01` | `MAT_LEGO_ABS_Opaque`, `MAT_LEGO_ABS_PearlGold`, `MAT_LEGO_Metal_Gold`, `MAT_LEGO_Emissive_Lava`, `MAT_LEGO_Water_Ocean` | Core 5-Material Registry Bundle | `APPROVED` | Phase 02 v1.1.1 §02.2 |
+| 6 | `SHARED_Mat_CoreSet_v01` | `MAT_LEGO_ABS_Opaque`, `MAT_LEGO_ABS_PearlGold`, `MAT_LEGO_Metal_Gold`, `MAT_LEGO_Emissive_Lava`, `MAT_LEGO_Water_Ocean` | Registry Declaration Only (5 Materials) | `APPROVED` | Phase 02 v1.1.1 §02.2 |
 | 7 | `SHARED_Env_OceanGrid_v01` | `MAT_LEGO_Water_Ocean`, `MAT_LEGO_ABS_Opaque` | Ocean Surface + Seabed Skirt | `APPROVED` | Phase 02 v1.1.1 §02.2 |
 | 8 | `SHARED_Env_Waterfall_v01` | `MAT_LEGO_Water_Ocean` | Waterfall & Plunge Pool Surface | `APPROVED` | Phase 02 v1.1.1 §02.2, 01.7 v0.9.2 |
 | 9 | `SHARED_Env_FreshwaterRiver_v01` | `MAT_LEGO_Water_Ocean` | Freshwater River Mesh (`#36AEBF`) | `APPROVED` | Phase 02 v1.1.1 §02.2, 01.7 v0.9.2 |
@@ -333,78 +333,159 @@
 
 ---
 
-## 6. MAJ-02 — STONE ARCH BRIDGE (`Z4_Struct_StoneArchBridge_v01`)
+## 6. BLK-01 — DEPENDENCY GRAPH SEMANTIC AUDIT & CLOSURES
 
-### 6.1. Đánh giá & Chọn Pivot chuẩn (`PENDING TD APPROVAL`)
-- **`_NWCorner (29.0%, 53.4375%, +10p)` vs `_BottomCenter (32.0%, 55.0%, +18p)`:**
-  - `_BottomCenter` nằm ở tâm mặt cầu `+18p`, khiến tọa độ các phần tử dưới đáy (`+10p`, `+8p` hố đào) bị âm theo `Y` và âm theo `X/Z` phía Tây-Bắc.
-  - **`_NWCorner (X=29.0% = 74.24s, Y=+10p = 4.00u, Z=53.4375% = 136.80s)` [Khuyến nghị — `PENDING`]:** Đặt tại góc Tây-Bắc-Đáy của toàn khối cầu; toàn bộ `7` sub-modules kế thừa chung một hệ tọa độ cục bộ dương `(dx, dy, dz)` với gốc `(0, 0, 0)` khớp lưới `1s`:
-    1. `WestFoundation` (`dx: 0..2.56s`, `dy: 0..8p`, `dz: 0..8.00s`)
-    2. `EastFoundation` (`dx: 12.80..15.36s`, `dy: 0..8p`, `dz: 0..8.00s`)
-    3. `WestBearingExt` (`dx: 1.56..2.56s`, `dy: 1..7p`, `dz: 0..8.00s`)
-    4. `EastBearingExt` (`dx: 12.80..13.80s`, `dy: 1..7p`, `dz: 0..8.00s`)
-    5. `ArchSpan` (`dx: 2.56..12.80s`, `dy: 1..7p`, `dz: 0..8.00s`)
-    6. `Deck_8s` (`dx: 0..15.36s`, `dy: 7..8p`, `dz: 0..8.00s`)
-    7. `Railings` (`dx: 0..15.36s`, `dy: 8..11p`, `dz: 0..1.00s` & `7.00..8.00s`)
+### 6.1. Ý nghĩa từng loại Dependency
+- **`Required` (`70` cạnh):** Phụ thuộc thứ tự xây dựng/vận hành bắt buộc — Target phải được nạp/định vị trước Source.
+- **`Optional` (`9` cạnh):** Thành phần tăng cường tùy chọn (hiện tại là `SHARED_Geo_Stud_8Seg_v01` trên `C0–C7` & `VolcanoNECliff`), có thể tắt mà không làm hỏng cấu trúc tối thiểu.
+- **`Geometry` (`50` cạnh):** Phụ thuộc mesh/template hình học chia sẻ (`SHARED_Geo_*`) để tạo hình khối Source.
+- **`Material` (`44` cạnh):** Phụ thuộc vào bundle đăng ký vật liệu (`SHARED_Mat_CoreSet_v01`) để cấp phát shader instance.
 
-### 6.2. LEGO Voussoir Construction Layout (Tách `3` lớp)
-1. **Actual LEGO Brick Geometry:** `WestBearingExt` (`1.00s`), `EastBearingExt` (`1.00s`), `Deck_8s` (`Plate +17→+18p`), `Railings` (`Brick 1×N +18→+21p`), và `West/East Abutments`.
-2. **Mesh Approximation:** Lưới đa tuyến `19` đỉnh / `18` phân đoạn parabol tại `ArchSpan` (`X=30–34%`, $e_{\max}=0.011719\text{p}$).
-3. **Decorative Surface Treatment:** Stud, bevel, và `seam gap 0.025s` trên mặt lộ thiên.
-- **Trạng thái bắt buộc:** `LEGO VOUSSOIR COMPONENT LAYOUT — PROPOSED / NOT VALIDATED` (chưa xác thực cho tới khi khóa kết nối cấu kiện và `TUBE ENGAGEMENT DETAIL UNVERIFIED`).
+### 6.2. Kiểm tra ngữ nghĩa cạnh `SHARED_Env_FreshwaterRiver_v01 -> SHARED_Env_Waterfall_v01`
+- **Tại sao River yêu cầu Waterfall:** Theo `Phase 01.7 v0.9.2`, hai thác `Waterfall 1 (32%,32%: +32p→+16p)` và `Waterfall 2 (38%,64%: +8p→+2p)` đóng vai trò **điểm neo cao độ đầu–cuối (`plunge pool anchors`)** cho các đoạn sông hạ lưu nối giữa chúng (`+16p→+9p→+8p` và `+2p→0p`).
+- **Phân loại kiến trúc:** Đây là **phụ thuộc thứ tự lắp dựng không gian / pipeline (`Instance-Placement / Build-Order Dependency — PROPOSED`)**, **KHÔNG** phải phụ thuộc thư viện hình học dùng chung. Do đó cạnh này được **bảo toàn** để giữ đúng thứ tự build (`Waterfall Order 3 → FreshwaterRiver Order 4`), kèm ghi nhận đây là phụ thuộc lắp ráp cấp cảnh (*scene-level assembly dependency*).
 
-### 6.3. East Foundation
-- Giữ nguyên: `20.48s² = 8.00s² (Bearing Ext.) + 12.48s² (Abutment Body)` trong hốc `+10p`, và **`TERRAIN CONTACT UNVERIFIED`**.
-
----
-
-## 7. MAJ-03 — CAMERA (`Orbit`, `Shot 5A`, `Shot 5B`) & PENDING-DECISION TABLE
-
-- **Dữ liệu đã khóa (`ORIGINAL_EXPLICIT`):** Orbit `360°` (`8` điểm `0°..315°`, `R=174.1s`, `+88p..+114p`), Shot 5A (`3` vị trí `(36,60,+26p)`, `(42,55,+28p)`, `(56,58,+34p)`), Shot 5B (`4` vị trí `5B-1..5B-4`, `+39p..+48p`), Harbor (`23.0s`, `FOV 42°`).
-
-| Camera Sequence | Parameter | Current Value | Source Status | Action Required |
-|---|---|---|---|---|
-| **Shot 5A** (`5A-1, 5A-2, 5A-3`) | `Look-at Target (XYZ)` | **`[UNKNOWN]`** | `UNKNOWN` (`01.3 §3`) | **PENDING TD DECISION** |
-| **Shot 5A** (`5A-1, 5A-2, 5A-3`) | `FOV` | **`[UNKNOWN]`** | `UNKNOWN` (`01.3 §3`) | **PENDING TD DECISION** |
-| **Orbit `360°`** (`8` waypoints) | `FOV` & exact `Y_target` | `[UNKNOWN in 01.4]` (`42°` chung `01.2 §5`) | `UNKNOWN` / `PROPOSED` | **PENDING TD CONFIRMATION** |
-| **Shot 5B** (`5B-1..5B-4`) | `Exact Look-at XYZ` & `FOV` | Hướng Đông mô tả chữ (`XYZ [UNKNOWN]`) | `UNKNOWN` (`01.4 §1.3`) | **PENDING TD CONFIRMATION** |
+### 6.3. Thống kê DAG & Closures (Tính độc lập từ `173` cạnh)
+- **Edges:** `Required = 70`, `Optional = 9`, `Geometry = 50`, `Material = 44`, `Required ∪ Optional = 79`, `Full Graph = 173`.
+- **Cycles / Integrity:** `0` chu trình trên `Required`, `Optional`, `Required ∪ Optional`, `Full Graph`; `Missing nodes = 0`, `Duplicate edges = 0`, `Self refs = 0`.
+- **M0 Representative Scene Transitive Closure:**
+  - *Primary (`7`):* `Z1_Env_VolcanoCone_C0_v01`, `Z1_Hero_DragonSeal_v01`, `Z2_Hero_CastleKeep_v01`, `Z3_Prop_JungleTree_Large_v01`, `Z4_Struct_VillageHouse_v01`, `Z5_Struct_CaveArch_v01`, `Z6_Struct_HarborDocks_v01`.
+  - *Direct Required (`6`):* `Z1_Env_VolcanoCone_C7_v01`, `Z2_Env_EastCliff_Chunk_v01`, `Z3_Env_JungleTerrain_v01`, `Z4_Env_VillageTerrain_v01`, `Z1_Env_VolcanoNECliff_v01`, `Z6_Env_Headlands_v01`.
+  - *Transitive Required (`1`):* `SHARED_Env_OceanGrid_v01`.
+  - *Required Shared Core (`5`):* `SHARED_Geo_Brick_Variants_v01`, `SHARED_Geo_Plate_Variants_v01`, `SHARED_Geo_Tile_Variants_v01`, `SHARED_Geo_Slope_Variants_v01`, `SHARED_Mat_CoreSet_v01`.
+  - *Optional (`1`):* `SHARED_Geo_Stud_8Seg_v01` (từ `C0, C7, VolcanoNECliff`).
+  - **Tổng:** **`19` Required Closure** (`20` including Optional).
+- **M0-06 Five-Hero Transitive Closure:**
+  - *Primary Heroes (`5`):* `Z1_Hero_DragonSeal_v01`, `Z2_Hero_CastleKeep_v01`, `Z5_Hero_DragonModel_v01`, `Z6_Hero_Lighthouse_v01`, `Z6_Hero_SailingShip_v01`.
+  - *Direct Required (`6`):* `Z1_Env_VolcanoCone_C7_v01`, `Z2_Env_EastCliff_Chunk_v01`, `Z5_Env_CaveInterior_v01`, `Z6_Env_Headlands_v01`, `Z6_Struct_HarborDocks_v01`, `SHARED_Env_OceanGrid_v01`.
+  - *Transitive Required (`3`):* `Z5_Struct_CaveTunnel_v01`, `Z5_Struct_CaveArch_v01`, `Z1_Env_VolcanoNECliff_v01`.
+  - *Shared Core (`5`):* `SHARED_Geo_Brick_Variants_v01`, `SHARED_Geo_Plate_Variants_v01`, `SHARED_Geo_Slope_Variants_v01`, `SHARED_Geo_Tile_Variants_v01`, `SHARED_Mat_CoreSet_v01`.
+  - *Optional Excluded (`1`):* `SHARED_Geo_Stud_8Seg_v01`.
+  - **Tổng:** **`19` Required Closure** (`20` including Optional).
 
 ---
 
-## 8. MAJ-04 — LOD TELEPORT RULE & STATE MANAGEMENT
+## 7. BLK-02 — COMPLETE RIVER `W0–W16` TABLE (`17` WAYPOINTS)
 
-- **Ngưỡng bảo toàn (`Phase 02 v1.1.1 §02.5.C`):** Non-Hero `LOD0` (`Screen > 13% OR Dist < 62s`, exit `Screen < 11% AND Dist > 68s`), `LOD2` (`Screen < 3.5% AND Dist > 150s`, exit `Screen > 4.5% OR Dist < 140s`). Hero `LOD0↔LOD1` vẫn **`PENDING TD APPROVAL`**; Hero `LOD2` vẫn **CẤM (`LOD2 == 0`)**.
-- **Cách tính `Δpos`:** **Khoảng cách Euclid 3D** giữa vị trí camera tại frame `t` và frame `t-1` (đơn vị `studs`):
-  $$\Delta\text{pos} = \sqrt{(x_t - x_{t-1})^2 + (y_t - y_{t-1})^2 + (z_t - z_{t-1})^2}$$
-- **Xử lý Camera Cut / Teleport:** Nếu `Δpos > 20.0s` trong 1 frame **OR** `isCameraCut == true`, hệ thống **bỏ qua hysteresis retention** và chạy lại **Initial LOD Selection** ngay tại frame `t`:
-  - *Initial Selection Priority:* (1) Kiểm tra Hero `LOD2` prohibition; (2) Nếu `Screen > 13% OR Dist < 62s` → `LOD0`; (3) Nếu Non-Hero và `Screen < 3.5% AND Dist > 150s` → `LOD2`; (4) Còn lại → `LOD1`.
-- **Chuyển động liên tục (`Δpos <= 20.0s` AND `isCameraCut == false`):** Áp dụng Enter/Exit + giữ nguyên `currentLOD` trong dải đệm và tại đúng biên (`=`).
-- **State Reset & Spawn/Despawn:** Khi `Despawn/Release` → đặt `lodState = UNASSIGNED`, `scale = 0`; khi `Spawn/Acquire` → chạy *Initial LOD Selection* ngay tại frame spawn.
+| WP | `X%` | `Z%` | Water Elev | Riverbed Elev | Width (Water / Channel) | Source Classification | Source Reference | Validation Status |
+|---|---|---|---|---|---|---|---|---|
+| `W0` | `38.0%` | `26.0%` | `+32p` | `+30p` | `5.0s` / `6.0s` | `X,Z,W,WW`: `ORIGINAL_EXPLICIT`; `B,CW`: `PROPOSED` | `01.2 §4.2`, `01.7 v0.9.2 §5` | `DESIGN APPROVED` (A3) / `Hydraulic UNVERIFIED` |
+| `W1` | `35.0%` | `29.0%` | `+32p` | `+30p` | `5.0s` / `6.0s` | `PROPOSED` | `01.7 v0.9.2 §5` | `DESIGN APPROVED` (A3) |
+| `W2` | `32.0%` | `32.0%` | `+32p` | `+30p` | `5.0s` / `6.0s` | `X,Z,W,WW`: `ORIGINAL_EXPLICIT`; `B,CW`: `PROPOSED` | `01.2 §4.2`, `01.7 v0.9.2 §5` | `DESIGN APPROVED` (A3) |
+| `W3` | `32.0%` | `32.5%` | `+16p` | `+14p` | `6.0s` / `7.5s` | `PROPOSED` (Plunge Pool 1) | `01.7 v0.9.2 §5` | `DESIGN APPROVED` (A3) |
+| `W4` | `32.0%` | `34.0%` | `+16p` | `+14p` | `5.0s` / `6.5s` | `PROPOSED` | `01.7 v0.9.2 §5` | `DESIGN APPROVED` (A3) |
+| `W5` | `32.0%` | `36.0%` | `+16p→+14p` | `+14p→+12p` | `5.0s` / `6.0s` | `PROPOSED` (Rapid 1) | `01.7 v0.9.2 §5` | `DESIGN APPROVED` (A3) |
+| `W6` | `32.0%` | `38.0%` | `+14p` | `+12p` | `5.5s` / `6.5s` | `PROPOSED` (Pool 1) | `01.7 v0.9.2 §5` | `DESIGN APPROVED` (A3) |
+| `W7` | `32.0%` | `40.0%` | `+14p→+12p` | `+12p→+10p` | `5.0s` / `6.0s` | `PROPOSED` (Rapid 2) | `01.7 v0.9.2 §5` | `DESIGN APPROVED` (A3) |
+| `W8` | `32.0%` | `42.0%` | `+12p` | `+10p` | `5.5s` / `6.5s` | `PROPOSED` (Pool 2) | `01.7 v0.9.2 §5` | `DESIGN APPROVED` (A3) |
+| `W9` | `32.0%` | `44.0%` | `+12p→+10p` | `+10p→+8p` | `5.0s` / `6.0s` | `PROPOSED` (Rapid 3) | `01.7 v0.9.2 §5` | `DESIGN APPROVED` (A3) |
+| `W10` | `32.0%` | `46.0%` | `+10p` | `+8p` | `5.5s` / `6.5s` | `PROPOSED` | `01.7 v0.9.2 §5` | `DESIGN APPROVED` (A3) |
+| `W11` | `32.0%` | `55.0%` | `+9p` | `+7p` | `5.6s` / `6.0s` (+`2×1s` kè) | `Z`: `ORIGINAL_EXPLICIT`; `X,W,B,WW,CW,Kè`: `PROPOSED` | `01.7 v0.9.2 §2–3, §5` | `RIVERBED & SUBSTRATE UNVERIFIED` |
+| `W12` | `35.0%` | `60.0%` | `+8.5p` | `+6.5p` | `5.5s` / `6.5s` | `PROPOSED` | `01.7 v0.9.2 §5` | `DESIGN APPROVED` (A3) |
+| `W13` | `38.0%` | `64.0%` | `+8p` | `+6p` | `5.5s` / `6.5s` | `X,Z`: `ORIGINAL_EXPLICIT`; `W,B,WW,CW`: `PROPOSED` | `01.2 §4.2`, `01.7 v0.9.2 §5` | `DESIGN APPROVED` (A3) |
+| `W14` | `38.5%` | `64.5%` | `+2p` | `0p` | `6.5s` / `8.0s` | `PROPOSED` (Plunge Pool 2) | `01.7 v0.9.2 §5` | `DESIGN APPROVED` (A3) |
+| `W15` | `41.0%` | `72.0%` | `+1p` | `-1p` | `5.5–6.0s` / `7.0s` | `WW`: `ORIGINAL_RANGE`; `X,Z,W,B,CW`: `PROPOSED` | `01.2 §4.2`, `01.7 v0.9.2 §5` | `DESIGN APPROVED` (A3) |
+| `W16` | `44.0%` | `79.0%` | `0p` | `-2p` | `6.0s` / `8.0s` | `X,Z,W`: `ORIGINAL_EXPLICIT`; `B,WW,CW`: `PROPOSED` | `01.2 §4.2`, `01.7 v0.9.2 §5` | `DESIGN APPROVED` (A3) |
 
 ---
 
-## 9. RIVER `W0–W16`, CLIFF BRIDGE, DYNAMIC POOL & PERFORMANCE PROTOCOL
+## 8. MAJ-03 — COMPLETE CAMERA WAYPOINT TABLES & PENDING TD DECISIONS
 
-- **River `W0–W16`:** Bảo toàn nguyên vẹn `17` waypoints từ `v1.0.7` (`W0` `(38%,26%,+32p)` → `W11` `(32%,55%,+9p/+7p)` → `W16` `(44%,79%,0p)`), giữ `RIVERBED & SUBSTRATE UNVERIFIED`, `Hydraulic UNVERIFIED`.
-- **Cliff Bridge:** Bảo toàn kiểm toán `v1.0.7` (`X=62.5–70.5%`, `+32p/+35p`, `+16p` = `ORIGINAL_EXPLICIT`; beam `+28p`, clearance `12p`, `6.00s` = `PROPOSED`; tiếp xúc đá ngoài pad = `UNKNOWN`).
-- **Dynamic Pool & Performance (`M1 Pro 16GB`):** Brick `25,000` (`28t`) + Stud `18,000` (`24t`) = `1.132M` tris (`APPROVED`), `Plate/Tile/Slope = NOT CALCULATED`; `2.509M` baseline (`ORIGINAL_EXPLICIT`), targets `<=164` submissions / `<=1.2GB` RAM / `<=16.67ms` (`1080p`) / `<=3.0s` load (`PROPOSED`); mọi số đo thực tế = **`NOT YET MEASURED`**.
+### 8.1. Orbit `360°` (`8` Waypoints — `Phase 01.4 §1.4`)
+| WP | Angle | Position `(X%, Z%, Yp)` | Look-at XYZ | FOV | Source Classification |
+|---|---|---|---|---|---|
+| `O-1` | `0°` (Nam) | `(50.0%, 118.0%, +88p)` | `(50.0%, 50.0%, Y_target [PROPOSED])` | `[UNKNOWN in 01.4]` (`42°` chung `01.2 §5`) | Pos: `ORIGINAL_EXPLICIT` |
+| `O-2` | `45°` (Đ-N) | `(98.1%, 98.1%, +92p)` | `(50.0%, 50.0%, Y_target [PROPOSED])` | `[UNKNOWN in 01.4]` | Pos: `ORIGINAL_EXPLICIT` |
+| `O-3` | `90°` (Đông) | `(118.0%, 50.0%, +101p)` | `(50.0%, 50.0%, Y_target [PROPOSED])` | `[UNKNOWN in 01.4]` | Pos: `ORIGINAL_EXPLICIT` |
+| `O-4` | `135°` (Đ-B) | `(98.1%, 1.9%, +110p)` | `(50.0%, 50.0%, Y_target [PROPOSED])` | `[UNKNOWN in 01.4]` | Pos: `ORIGINAL_EXPLICIT` |
+| `O-5` | `180°` (Bắc) | `(50.0%, -18.0%, +114p)` | `(50.0%, 50.0%, Y_target [PROPOSED])` | `[UNKNOWN in 01.4]` | Pos: `ORIGINAL_EXPLICIT` |
+| `O-6` | `225°` (T-B) | `(1.9%, 1.9%, +110p)` | `(50.0%, 50.0%, Y_target [PROPOSED])` | `[UNKNOWN in 01.4]` | Pos: `ORIGINAL_EXPLICIT` |
+| `O-7` | `270°` (Tây) | `(-18.0%, 50.0%, +101p)` | `(50.0%, 50.0%, Y_target [PROPOSED])` | `[UNKNOWN in 01.4]` | Pos: `ORIGINAL_EXPLICIT` |
+| `O-8` | `315°` (T-N) | `(1.9%, 98.1%, +92p)` | `(50.0%, 50.0%, Y_target [PROPOSED])` | `[UNKNOWN in 01.4]` | Pos: `ORIGINAL_EXPLICIT` |
 
----
+### 8.2. Shot 5A (`3` pts — `01.3 §3`), Shot 5B (`4` pts — `01.4 §1.3`) & Harbor (`01.3 §4`)
+| Sequence | WP | Position `(X%, Z%, Yp)` | Look-at XYZ | FOV | Source Classification |
+|---|---|---|---|---|---|
+| **Shot 5A** | `5A-1` | `(36.0%, 60.0%, +26p)` | **`[UNKNOWN]`** | **`[UNKNOWN]`** | Pos: `ORIGINAL_EXPLICIT` / Look-at & FOV: `UNKNOWN` |
+| **Shot 5A** | `5A-2` | `(42.0%, 55.0%, +28p)` | **`[UNKNOWN]`** | **`[UNKNOWN]`** | Pos: `ORIGINAL_EXPLICIT` / Look-at & FOV: `UNKNOWN` |
+| **Shot 5A** | `5A-3` | `(56.0%, 58.0%, +34p)` | **`[UNKNOWN]`** | **`[UNKNOWN]`** | Pos: `ORIGINAL_EXPLICIT` / Look-at & FOV: `UNKNOWN` |
+| **Shot 5B** | `5B-1` | `(61.5%, 56.0%, +39p)` | Hướng Đông trục cầu (`XYZ [UNKNOWN]`) | `[UNKNOWN in 01.4]` | Pos: `ORIGINAL_EXPLICIT` / XYZ Look-at: `UNKNOWN` |
+| **Shot 5B** | `5B-2` | `(66.5%, 55.0%, +40p)` | Giữa cầu / khe `+16p` (`XYZ [UNKNOWN]`) | `[UNKNOWN in 01.4]` | Pos: `ORIGINAL_EXPLICIT` |
+| **Shot 5B** | `5B-3` | `(69.5%, 54.5%, +41p)` | Hướng cổng `+33p` (`XYZ [UNKNOWN]`) | `[UNKNOWN in 01.4]` | Pos: `ORIGINAL_EXPLICIT` |
+| **Shot 5B** | `5B-4` | `(72.5%, 52.5%, +48p)` | Sân trong `+33p` & tháp `+60p` (`XYZ [UNKNOWN]`) | `[UNKNOWN in 01.4]` | Pos: `ORIGINAL_EXPLICIT` |
+| **Harbor** | `H-1..H-N` | `X=48–57%` (`23.0s` rộng), `+18p→+21p→+22p` | Dọc trục Cảng → Làng (`XYZ [UNKNOWN]`) | **`42°`** (`01.3 §4`) | Corridor & FOV `42°`: `ORIGINAL_EXPLICIT` |
 
-## 10. MAJ-05 — `M0-03` GEOMETRY TEST & `M0-01..M0-10`
-
-| Measurement (`M0-03`) | Method | Tolerance | Status |
+### 8.3. Camera Pending TD Decision Table
+| Item | Sequence | Unknown Parameter | Decision Needed from TD |
 |---|---|---|---|
-| **Alignment Error** | Euclidean delta giữa 2 anchor/vertex liền kề trên world grid | `<= 0.01s` (`PROPOSED`) | `TESTABLE (M0 NOT AUTH)` |
-| **BBox Error** | AABB max axis delta (`|measured - spec|`) | `<= 0.005s` (`PROPOSED`) | `TESTABLE (M0 NOT AUTH)` |
-| **Seam Gap** | Khoảng cách pháp tuyến giữa 2 mặt gạch kề (`0.050s` cặp) | **`NOT TESTABLE / PENDING TD DEFINITION`** | `NOT TESTABLE / PENDING TD DEFINITION` |
-| **Geometry Contact** | Kiểm tra khe hở/xuyên cắt bề mặt tiếp xúc (substrate, tube) | **`NOT TESTABLE / PENDING TD DEFINITION`** | `NOT TESTABLE / PENDING TD DEFINITION` |
-
-*(Bảo toàn nguyên vẹn `M0-01, M0-02 (19/20 assets), M0-04A/B, M0-05, M0-06 (5/5 Heroes, 19/20 assets), M0-07 (5 tests), M0-08, M0-09, M0-10 (TD Veto)` từ `v1.0.7`.)*
+| `CAM-01` | `Shot 5A` | `Look-at XYZ` & `FOV` | Phê duyệt tọa độ look-at hướng về Cầu Đá Vòm mới (`X=29–35%`) & FOV `42°`. |
+| `CAM-02` | `Orbit 360°` | `Y_target` & `FOV` | Chốt cao độ tâm nhìn `Y_target` và xác nhận `FOV`. |
+| `CAM-03` | `Shot 5B` | `Exact Look-at XYZ` & `FOV` | Chốt tọa độ look-at số học cho `5B-1..5B-4`. |
 
 ---
 
-Phase 03 v1.0.8 = DRAFT
+## 9. MAJ-05 — DYNAMIC POOL & PERFORMANCE SPECIFICATION (`M1 PRO 16GB`)
+
+### 9.1. Dynamic Pool Capacity & Lifecycle
+| Pool | Source Classification | Capacity | Per-Variant / Memory / Overflow / Reset |
+|---|---|---|---|
+| **Brick Pool** | `SOURCE VERIFIED` (`02 v1.1.1 §02.5.A`) | **`25,000` slots** (`28` tris/brick = `700,000` tris) | 1 `BevelBoxGeometry` + `InstancedBufferAttribute` (`aDrop`, `aExtra`, `instanceColor`); Pre-allocated; Overflow → Static Brick Batch (`Capacity: NOT CALCULATED`). |
+| **Stud Pool** | `SOURCE VERIFIED` (`02 v1.1.1 §02.5.A`) | **`18,000` slots** (`24` tris/stud = `432,000` tris) | 1 `8-seg CylinderGeometry`; Pre-allocated; Overflow → Static Stud Batch (`Capacity: NOT CALCULATED`). |
+| **Plate Pool** | `PROPOSED` (`NOT IN 02 v1.1.1`) | **`NOT CALCULATED`** | Chưa có số lượng & tris/variant được duyệt. |
+| **Tile Pool** | `PROPOSED` (`NOT IN 02 v1.1.1`) | **`NOT CALCULATED`** | Chưa có số lượng & tris/variant được duyệt. |
+| **Slope Pool** | `PROPOSED` (`02 v1.1.1 §02.5.B` chỉ ghi `4–6` calls) | **`NOT CALCULATED`** | Chưa có số lượng & tris/variant được duyệt. |
+
+- **Acquire / Release / Reset / Overflow:** Free-list O(1) cấp phát; Release khi `uSimTime >= T_end` và reset `aDrop=0, aExtra=0, scale=0`; Overflow chuyển sang Static Batch pre-allocated (nếu Static Batch đầy → `STATIC_BATCH_FULL_ERROR`, không cấp phát vô hạn); Unsupported variant → `ERR_UNSUPPORTED_VARIANT`.
+- **Triangle Budget Formula:** `Dynamic_Brick_Stud_Tris = (25,000 × 28) + (18,000 × 24) = 1,132,000 tris` (`SOURCE VERIFIED` — đã nằm trong `2,509,000` tris baseline `02 v1.1.1`). `Plate/Tile/Slope` = `NOT CALCULATED`.
+- **Performance Targets & Measurement (`M1 Pro 16GB`, `1920×1080` & `4K`):**
+  - *Draw-call:* `164` submissions (`93` Main + `65` Shadow + `~6` Post; `189–199` nếu có Planar Mirror) (`PROPOSED TARGET`, đo qua `renderer.info.render.calls`).
+  - *Frame-time:* `<= 16.67ms` tại `1080p` (`PROPOSED TARGET`, warm-up `10s`, đo `60s`).
+  - *RAM:* Unified `<= 1.2 GB`, GPU `<= 256 MB` (`PROPOSED TARGET`, warm-up `30s`, đo `300s` mỗi `5s`).
+  - *Actual Benchmark Results:* **`NOT YET MEASURED`**.
+
+---
+
+## 10. MAJ-06 — STONE ARCH BRIDGE IMPLEMENTATION READINESS & CLIFF BRIDGE & LOD
+
+### 10.1. Stone Arch Bridge Implementation Readiness (`7` Sub-Modules)
+- **Pivot chuẩn đề xuất:** `_NWCorner (29.0%, 53.4375%, +10p)` — **`PROPOSED / PENDING TD APPROVAL`**.
+- **LEGO Voussoir:** **`PROPOSED / NOT VALIDATED`** (chưa có kết nối tube/stud xác thực).
+- **East Foundation Terrain Contact:** **`TERRAIN CONTACT UNVERIFIED`**.
+
+| Sub-Module | Local Bounds (`_NWCorner` ref) | Geometry Status | Connection / Contact Status | Readiness |
+|---|---|---|---|---|
+| `1. WestFoundation` | `dx: 0..2.56s, dy: 0..8p, dz: 0..8.00s` | `DESIGN APPROVED` (`01.7`) | Option B (`+8p` pit): `TERRAIN CONTACT UNVERIFIED` | `NOT READY (TD Pending)` |
+| `2. EastFoundation` | `dx: 12.80..15.36s, dy: 0..8p, dz: 0..8.00s` | `DESIGN APPROVED` (`01.7`) | Pocket `+10p`: `TERRAIN CONTACT UNVERIFIED` | `NOT READY (TD Pending)` |
+| `3. WestBearingExt` | `dx: 1.56..2.56s, dy: 1..7p, dz: 0..8.00s` | `DESIGN APPROVED` (`01.7`) | `TUBE ENGAGEMENT DETAIL UNVERIFIED` | `NOT READY` |
+| `4. EastBearingExt` | `dx: 12.80..13.80s, dy: 1..7p, dz: 0..8.00s` | `DESIGN APPROVED` (`01.7`) | `TUBE ENGAGEMENT DETAIL UNVERIFIED` | `NOT READY` |
+| `5. ArchSpan` | `dx: 2.56..12.80s, dy: 1..7p, dz: 0..8.00s` | `19v/18seg` Mesh (`01.7`) | `LEGO VOUSSOIR LAYOUT — NOT VALIDATED` | `NOT READY` |
+| `6. Deck_8s` | `dx: 0..15.36s, dy: 7..8p, dz: 0..8.00s` | `PROPOSED` (`8s` width) | Chờ chốt `8s` & Pivot `_NWCorner` | `PENDING TD APPROVAL` |
+| `7. Railings` | `dx: 0..15.36s, dy: 8..11p, dz: 0..1s & 7..8s` | `PROPOSED` (`1s`/side) | Phụ thuộc `Deck_8s` | `PENDING TD APPROVAL` |
+
+### 10.2. Cliff Bridge (`Z2_Struct_CliffBridge_v01`) & LOD State Management
+- **Cliff Bridge:** `X=64–69%` (`12.80s`), Mố `62.5–64%` & `69–70.5%`, `Z=53.5–56.5%`, Deck `+32p`, Railing `+35p`, Gorge `+16p` (`ORIGINAL_EXPLICIT`); Beam `+28p`, Clearance `12p`, Road `6.00s`, Pivot `(62.5%,53.5%,+28p)` (`PROPOSED`); Rock contact ngoài pad = `[UNKNOWN]`.
+- **LOD State Management:** Non-Hero `LOD0` (`Screen > 13% OR Dist < 62s`, exit `< 11% AND > 68s`), `LOD2` (`Screen < 3.5% AND Dist > 150s`, exit `> 4.5% OR < 140s`). Hero `LOD0↔LOD1` (`PENDING TD APPROVAL`), `LOD2 == 0`. `Δpos = sqrt((xt-xt-1)² + (yt-yt-1)² + (zt-zt-1)²)`; `Δpos > 20.0s OR isCameraCut` → chạy lại *Initial LOD Selection*; tại đúng biên `=` → giữ `currentLOD`; Spawn → *Initial Selection*; Despawn → `UNASSIGNED, scale=0`.
+
+---
+
+## 11. MAJ-04 — COMPLETE `M0-01` THROUGH `M0-10` TEST SPECIFICATIONS (`10` COLUMNS)
+
+| Test ID | Objective | Required Assets | Preconditions | Procedure | Measurement | Expected Result | Pass Criteria | Fail Criteria | Status |
+|---|---|---|---|---|---|---|---|---|---|
+| `M0-01` | Verify scene init | Empty Scene + Light | WebGL/WebGPU ready | Init renderer, camera, lights | Console errors | `0` errors | `errors == 0` | `errors >= 1` | `TESTABLE (M0 NOT AUTH)` |
+| `M0-02` | Verify M0 asset loading | `19`-asset M0 Closure (`20` w/ Opt) | Manifest valid | Load all `19` assets | Load time (s) & count | `19/19` in `<=3.0s` | `count==19 && t<=3.0s` | Missing or `t>3.0s` | `TESTABLE (M0 NOT AUTH)` |
+| `M0-03` | Verify geometry alignment | `19`-asset M0 Closure | Assets loaded | Measure Align, BBox, Seam, Contact | Align (`<=0.01s`), BBox (`<=0.005s`), Seam (`NOT TESTABLE`), Contact (`NOT TESTABLE`) | Align/BBox pass; Seam/Contact pending TD | `Align<=0.01s && BBox<=0.005s` | `Align>0.01s \|\| BBox>0.005s` *(Seam/Contact: `NOT TESTABLE / PENDING TD DEFINITION`)* | `PARTIAL — PENDING TD DEF` |
+| `M0-04` | Verify Material Registry & Usage | `SHARED_Mat_CoreSet_v01` + `19` assets | Scene loaded | Dump registry & active materials | Registry count, IDs, usage | `5` registered, `0` `Emissive_Warm` | `reg==5 && unapproved==0` | Extra/unapproved mat | `TESTABLE (M0 NOT AUTH)` |
+| `M0-05` | Verify LOD & Hysteresis | `19`-asset M0 Closure | LOD controller active | Sweep `55s↔160s` + teleport `>20s` | LOD level per frame | Smooth `0↔1↔2`, `0` flicker, Hero `LOD2==0` | `flicker==0 && heroLOD2==0` | Pop-in or Hero `LOD2>0` | `PENDING TD APPROVAL` (Hero) |
+| `M0-06` | Verify 5-Hero `360°` Orbit | `19`-asset Hero Closure (`5` Heroes) | `R=174.1s` orbit | Rotate `0°..360°` | Min/Max LOD of `5` Heroes | All `5` Heroes `LOD <= 1` | `max(LOD)==1` for `5/5` | Any Hero enters `LOD2` | `TESTABLE (M0 NOT AUTH)` |
+| `M0-07` | Verify Dynamic Pool (`5` tests) | Brick (`25k`), Stud (`18k`), test pool | Pool initialized | Run Logic, Exhaustion, Unsupported, GC | Pool metrics & heap delta | Clean reset, safe overflow, `ERR_UNSUPPORTED` | `active==0` post-reset, `0` crash | Crash, wrong count, unhandled variant | `PARTIAL (Plate/Tile/Slope NOT CALC)` |
+| `M0-08` | Verify Memory Stability | `19`-asset M0 Closure | `30s` warm-up | Sample every `5s` for `300s` | JS Heap, GPU, Unified RAM | `<=1.2GB`, plateau `<=1MB/min` | `RAM<=1.2GB && growth<=5MB` | `RAM>1.2GB \|\| leak>5MB` | `TESTABLE (M0 NOT AUTH)` |
+| `M0-09` | Verify Performance (`M1 Pro`) | `19`-asset M0 Closure | `10s` warm-up (`1080p`/`4K`) | Sample `60s` render loop | `renderer.info` & `ms/frame` | `<=164` calls, `<=16.67ms` (`1080p`) | Meets targets | Exceeds targets | `TESTABLE (M0 NOT AUTH)` |
+| `M0-10` | Verify Visual Quality | Rendered M0 Scene | All M0 assets visible | Inspect `9`-point LEGO checklist | Visual pass/fail | `9/9` & TD sign-off | `9/9` + TD approval | Any defect or **TD veto** | `TESTABLE (TD VETO)` |
+
+---
+
+Phase 03 v1.0.9 = DRAFT
 Design Approved = NO
 Production Approved = NO
 M0 = NOT AUTHORIZED
@@ -412,38 +493,32 @@ Phase 04 = LOCKED
 
 WAITING FOR TECHNICAL DIRECTOR REVIEW.
 
+# PHASE 03 v1.0.9 — SELF AUDIT REPORT
 
-# PHASE 03 v1.0.8 — SELF AUDIT REPORT
-
-- **Tài liệu kiểm toán:** `LEGO_DRAGON_ISLAND_PHASE_03_ASSET_BREAKDOWN_PRODUCTION_PIPELINE_v1.0.8_DRAFT.md`
-- **Status Taxonomy (`MAJ-06`):** Chỉ sử dụng `8` nhãn chuẩn: `DOCUMENTED`, `SOURCE VERIFIED`, `TECHNICALLY VERIFIED`, `DESIGN APPROVED`, `PROPOSED`, `PENDING`, `UNKNOWN`, `NOT MEASURED`.
+- **Tài liệu kiểm toán:** `LEGO_DRAGON_ISLAND_PHASE_03_ASSET_BREAKDOWN_PRODUCTION_PIPELINE_v1.0.9_DRAFT.md`
+- **Status Taxonomy:** `DOCUMENTED`, `SOURCE VERIFIED`, `TECHNICALLY VERIFIED`, `DESIGN APPROVED`, `PROPOSED`, `PENDING`, `UNKNOWN`, `NOT MEASURED`.
 
 ---
 
-## 1. BẢNG KIỂM TOÁN CHI TIẾT THEO STATUS TAXONOMY (`MAJ-06`)
+## 1. BẢNG KIỂM TOÁN CHI TIẾT (`v1.0.9` — DOCUMENT INDEPENDENCE & SEMANTIC AUDIT)
 
-| Hạng mục kiểm toán | Chi tiết kết quả | Taxonomy Status |
+| Hạng mục kiểm toán | Kết quả & Bằng chứng trong `v1.0.9` | Taxonomy Status |
 |---|---|---|
-| **1. `50` Asset IDs & `173` Edges (`BLK-01`)** | Khôi phục đầy đủ `50` Asset IDs (`Row 1–50`) và `173` cạnh (`70` Req, `9` Opt, `50` Geo, `44` Mat; `Req∪Opt = 79`) trực tiếp trong `v1.0.8`. | `DOCUMENTED` · `TECHNICALLY VERIFIED` (Python check) |
-| **2. Cycle Detection & Integrity (`BLK-01`)** | `Required`: `0` chu trình; `Optional`: `0` chu trình; `Combined (Req∪Opt)`: `0` chu trình; `Full Graph`: `0` chu trình; `Missing nodes = 0`; `Duplicate edges = 0`; `Self refs = 0`. | `TECHNICALLY VERIFIED` |
-| **3. M0 & Hero Closures (`BLK-01`)** | `M0 Required Closure = 19`, `M0 Optional-inclusive = 20`, `Five-Hero Required Closure = 19` (`20` incl. Optional). | `TECHNICALLY VERIFIED` |
-| **4. `50`-Row Material Mapping (`MAJ-01`)** | Đủ `50` hàng riêng lẻ (`5` `MAT_LEGO_*`), `0` `Emissive_Warm`. | `DOCUMENTED` · `SOURCE VERIFIED` (`02 v1.1.1`) |
-| **5. `Z5_Prop_CaveCrystal_v01` Emissive** | Đề xuất dùng `MAT_LEGO_Emissive_Lava`. | `DOCUMENTED` · `PROPOSED` · `PENDING` |
-| **6. Stone Arch Bridge Geometry & Pivot (`MAJ-02`)** | Footprint `15.36×8.00s`, `19v/18seg` arch, Bearing Ext., Option B, East `20.48s²` (`DESIGN APPROVED` tại `01.7 v0.9.2`); Pivot `_NWCorner (29%, 53.4375%, +10p)` & `LEGO VOUSSOIR LAYOUT`. | `DESIGN APPROVED` (Hình học `01.7`) · `PROPOSED` / `PENDING` (Pivot & Voussoir) |
-| **7. East Foundation & Riverbed Substrate** | Tiếp xúc đá nền Đông & đáy hố sông `Z=55%`. | `UNKNOWN` |
-| **8. Zone Ownership Policy Option C** | Tách `Spatial Zone` và `Asset Ownership` (`RiverbankZ55`, `StoneArchBridge`, `Waterfall`). | `DOCUMENTED` · `PROPOSED` · `PENDING` |
-| **9. Cliff Bridge (`Z2_Struct_CliffBridge_v01`)** | `X=62.5–70.5%`, `+32p/+35p`, `+16p` (`SOURCE VERIFIED`: `01.2`, `01.4`); beam `+28p`, `12p` clearance, `6.00s` width (`PROPOSED` từ `v1.0.2`); rock contact ngoài pad (`UNKNOWN`). | `SOURCE VERIFIED` (Pad/Deck) · `PROPOSED` (`+28p/6s`) · `UNKNOWN` (Rock Contact) |
-| **10. Camera (`Orbit`, `5A`, `5B`) (`MAJ-03`)** | Tọa độ các waypoint (`SOURCE VERIFIED`: `01.3`, `01.4`); `Shot 5A Look-at & FOV`, `Orbit FOV`, `5B XYZ Look-at` (`UNKNOWN` / `PENDING`). | `SOURCE VERIFIED` (Positions) · `UNKNOWN` / `PENDING` (Targets/FOV) |
-| **11. LOD Teleport Rule & Hero Thresholds (`MAJ-04`)** | `Δpos` Euclid 3D (`>20.0s` = cut), Non-Hero thresholds (`SOURCE VERIFIED`: `02 v1.1.1`), Hero `LOD0↔LOD1` (`PROPOSED` / `PENDING`), Hero `LOD2 == 0` (`SOURCE VERIFIED`). | `SOURCE VERIFIED` (Non-Hero & `LOD2=0`) · `PROPOSED` / `PENDING` (Hero `0↔1` & Teleport) |
-| **12. `M0-01`..`M0-10` & `M0-03` Methods (`MAJ-05`)** | Phương pháp đo `Alignment Error` (`<=0.01s`) & `BBox Error` (`<=0.005s`) (`DOCUMENTED` / `PROPOSED`); `Seam Gap` tol & `Geometry Contact` (`PENDING` TD definition). | `DOCUMENTED` · `PROPOSED` · `PENDING` (`M0-03` Seam/Contact) |
-| **13. Dynamic Pool & Performance (`M1 Pro 16GB`)** | Brick `25k` + Stud `18k` = `1.132M` tris & `2.509M` baseline (`SOURCE VERIFIED`: `02 v1.1.1`); `Plate/Tile/Slope` (`UNKNOWN` / `NOT CALCULATED`); Benchmark thực tế. | `SOURCE VERIFIED` (Baseline) · `PROPOSED` (Targets) · `NOT MEASURED` (Benchmark) |
+| **1. Document Independence** | Toàn bộ bảng (`50` Inventory, `50` Material, `173` Edges, `W0–W16`, `Orbit/5A/5B`, `M0-01..M0-10`, `Dynamic Pool`, `Bridge Checklist`) đều được tái lập đầy đủ trực tiếp trong `v1.0.9`, không dùng tham chiếu tắt *"Preserved from v1.0.7"*. | `DOCUMENTED` · `TECHNICALLY VERIFIED` |
+| **2. `BLK-01` DAG & `River -> Waterfall` Semantics** | Đủ `50` nodes, `173` edges (`70` Req, `9` Opt, `50` Geo, `44` Mat; `0` chu trình, `0` trùng lặp, `0` self-ref); `M0 Closure = 19/20`; `Hero Closure = 19/20`. Làm rõ `FreshwaterRiver -> Waterfall` là *Instance-Placement / Build-Order Dependency* (điểm neo cao độ `+16p`, `+2p`). | `DOCUMENTED` · `TECHNICALLY VERIFIED` (Graph/Counts) · `PROPOSED` (Edge semantics) |
+| **3. `MAJ-01` Material Semantics & `50` Rows** | Tách rõ `Registry Declaration` (`SHARED_Mat_CoreSet_v01`), `Actual Material Usage`, `Instance Color`, `Approved` vs `Proposed` (`Z5_Prop_CaveCrystal_v01`). | `DOCUMENTED` · `SOURCE VERIFIED` (`02 v1.1.1`) · `PENDING` (`CaveCrystal`) |
+| **4. `BLK-02` River `W0–W16` (`17` Rows)** | Khôi phục đủ `17` hàng (`W0–W16`) với `9` cột chuẩn; `W11` giữ `RIVERBED & SUBSTRATE UNVERIFIED` và `Hydraulic UNVERIFIED`. | `DOCUMENTED` · `DESIGN APPROVED` (`01.7 v0.9.2`) · `UNKNOWN` / `UNVERIFIED` |
+| **5. `MAJ-03` Camera Tables & Pending Table** | Đủ `8` điểm Orbit, `3` điểm Shot 5A, `4` điểm Shot 5B, Harbor (`23.0s, FOV 42°`) và bảng Pending TD Decision. | `DOCUMENTED` · `SOURCE VERIFIED` (Positions) · `UNKNOWN` / `PENDING` (5A Look-at/FOV) |
+| **6. `MAJ-04` `M0-01` → `M0-10` (`10` Columns)** | Tái lập đầy đủ `10` cột cho cả `10` tests; `M0-03` Seam Gap tol & Geometry Contact giữ `NOT TESTABLE / PENDING TD DEFINITION`. | `DOCUMENTED` · `PROPOSED` · `PENDING` (`M0-03`, `M0-05` Hero) |
+| **7. `MAJ-05` Dynamic Pool & Performance** | Brick `25k` + Stud `18k` = `1.132M` tris (`SOURCE VERIFIED` trong `2.509M`); `Plate/Tile/Slope` (`UNKNOWN` / `NOT CALCULATED`); `M1 Pro 16GB` targets (`PROPOSED`); Benchmark (`NOT MEASURED`). | `SOURCE VERIFIED` (Brick/Stud/Baseline) · `PROPOSED` (Targets) · `NOT MEASURED` (Benchmark) |
+| **8. `MAJ-06` Bridge Readiness (`7` Sub-Modules)** | Bảng kiểm tra sẵn sàng cho cả `7` sub-modules; Pivot `_NWCorner` (`PROPOSED / PENDING`), LEGO Voussoir (`PROPOSED / NOT VALIDATED`), East Terrain (`UNKNOWN`), Tube (`UNKNOWN`). | `DOCUMENTED` · `DESIGN APPROVED` (Shape `01.7`) · `PROPOSED` / `PENDING` / `UNKNOWN` |
 
 ---
 
-Phase 03 v1.0.8 = DRAFT
-Design Approved = NO
-Production Approved = NO
-M0 = NOT AUTHORIZED
+Phase 03 v1.0.9 = DRAFT  
+Design Approved = NO  
+Production Approved = NO  
+M0 = NOT AUTHORIZED  
 Phase 04 = LOCKED
 
 WAITING FOR TECHNICAL DIRECTOR REVIEW.
